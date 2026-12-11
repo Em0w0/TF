@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talleres Artísticos | Centro Cultural Lima</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --color-principal: #0d47a1;
+      --color-principal-hover: #1565c0;
+      --color-principal-suave: #e8f0fe;
+      --color-secundario: #ffffff;
+      --color-acento: #0a0a0a;
+
+      --bg-page: #f4f7fb;
+      --text-primary: #0a0a0a;
+      --text-secondary: #2c3540;
+      --border-color: #c5d4e8;
+
+      --level-inicial-bg: #1976d2;
+      --level-inicial-text: #ffffff;
+      --level-intermedio-bg: #0d47a1;
+      --level-intermedio-text: #ffffff;
+      --level-avanzado-bg: #0a0a0a;
+      --level-avanzado-text: #ffffff;
+
+      --radius-md: 8px;
+      --shadow-sm: 0 2px 6px rgba(13, 71, 161, 0.08);
+      --shadow-md: 0 6px 16px rgba(10, 10, 10, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--color-acento);
+      color: var(--color-secundario);
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    header {
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      padding: 1.25rem 5%;
+      border-bottom: 4px solid var(--color-acento);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-secundario);
+    }
+
+    .brand p {
+      font-size: 0.875rem;
+      color: #e3f2fd;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--color-secundario);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background-color: var(--color-acento);
+      color: var(--color-secundario);
+    }
+
+    nav a[aria-current="page"] {
+      background-color: var(--color-secundario);
+      color: var(--color-principal);
+      font-weight: 700;
+      box-shadow: 0 2px 0 var(--color-acento);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 5%;
+    }
+
+    .page-intro {
+      margin-bottom: 1.75rem;
+      border-left: 5px solid var(--color-principal);
+      padding-left: 1rem;
+    }
+
+    .page-intro h2 {
+      font-size: 1.75rem;
+      color: var(--color-principal);
+      margin-bottom: 0.25rem;
+    }
+
+    .page-intro p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .workshops-layout {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .workshop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .workshop-card {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      background-color: var(--color-secundario);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .workshop-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-principal);
+    }
+
+    .workshop-card:focus-visible {
+      outline: 3px solid var(--color-acento);
+      outline-offset: 2px;
+    }
+
+    .workshop-card[aria-pressed="true"] {
+      border-color: var(--color-acento);
+      background-color: var(--color-principal-suave);
+      box-shadow: 0 0 0 2px var(--color-acento);
+    }
+
+    .level-square {
+      width: 108px;
+      min-height: 92px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.5rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-right: 2px solid var(--color-acento);
+    }
+
+    .level-inicial {
+      background-color: var(--level-inicial-bg);
+      color: var(--level-inicial-text);
+    }
+
+    .level-intermedio {
+      background-color: var(--level-intermedio-bg);
+      color: var(--level-intermedio-text);
+    }
+
+    .level-avanzado {
+      background-color: var(--level-avanzado-bg);
+      color: var(--level-avanzado-text);
+    }
+
+    .workshop-rect {
+      flex: 1;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .workshop-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-acento);
+    }
+
+    .workshop-indicator {
+      font-size: 0.875rem;
+      color: var(--color-principal);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .workshop-card[aria-pressed="true"] .workshop-indicator {
+      color: var(--color-acento);
+    }
+
+    .workshop-detail-panel {
+      background-color: var(--color-secundario);
+      border: 2px solid var(--color-principal);
+      border-top: 6px solid var(--color-acento);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .detail-item {
+      border-bottom: 1px solid #e1e8f0;
+      padding-bottom: 0.75rem;
+    }
+
+    .detail-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--color-principal);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      color: var(--color-acento);
+    }
+
+    .detail-value.highlight-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-acento);
+    }
+
+    .mini-calendar-box {
+      margin-top: 1.25rem;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--color-principal);
+    }
+
+    .calendar-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-acento);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--color-acento);
+      display: inline-block;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    .cal-day-name {
+      font-weight: 700;
+      color: var(--color-principal);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      padding: 6px 0;
+      border-radius: 4px;
+      background-color: var(--color-secundario);
+      border: 1px solid #d0dceb;
+      color: var(--color-acento);
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border: none;
+    }
+
+    .cal-day.marked {
+      background-color: var(--color-acento);
+      color: var(--color-secundario);
+      font-weight: 700;
+      border-color: var(--color-acento);
+    }
+
+    footer {
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      border-top: 5px solid var(--color-acento);
+      margin-top: 3rem;
+      padding: 2.5rem 5% 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .footer-section h3 {
+      font-size: 1rem;
+      color: var(--color-secundario);
+      background-color: var(--color-acento);
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-section a {
+      color: var(--color-secundario);
+      text-decoration: none;
+    }
+
+    .footer-section a:hover,
+    .footer-section a:focus {
+      text-decoration: underline;
+      background-color: var(--color-acento);
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    .footer-bottom {
+      max-width: 1360px;
+      margin: 1.25rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: #e3f2fd;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .workshop-card,
+      nav a {
+        transition: none;
+      }
+
+      .workshop-card:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .workshops-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .workshop-detail-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .level-square {
+        width: 88px;
+        min-height: 80px;
+        font-size: 0.75rem;
+      }
+
+      .workshop-rect {
+        padding: 1rem;
+      }
+
+      .workshop-title {
+        font-size: 1.05rem;
+      }
+
+      .workshop-indicator {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <h1>Centro Cultural Metropolitano de Lima</h1>
+        <p>Exposiciones, artes escénicas y formación artística</p>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#exposiciones">Exposiciones</a></li>
+          <li><a href="#presentaciones">Presentaciones</a></li>
+          <li><a href="#talleres" aria-current="page">Talleres</a></li>
+          <li><a href="#sedes">Nuestras Sedes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <h2>Catálogo de Talleres Artísticos</h2>
+      <p>Selecciona un taller de la lista para visualizar sus requisitos, costos, sedes disponibles y fechas de sesión.</p>
+    </section>
+
+    <div class="workshops-layout">
+      <section aria-label="Lista de talleres disponibles" class="workshop-list" id="workshop-list"></section>
+
+      <aside aria-label="Información detallada del taller" aria-live="polite" class="workshop-detail-panel" id="detail-panel">
+        <div class="detail-list">
+          <div class="detail-item">
+            <span class="detail-label">NOMBRE:</span>
+            <span class="detail-value highlight-title" id="det-nombre">"Fotografía 3"</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">NIVEL:</span>
+            <span class="detail-value" id="det-nivel">Avanzado</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">REQUISITOS:</span>
+            <span class="detail-value" id="det-requisitos">Haber aprobado Fotografía 2 o presentar portafolio básico. Cámara con control manual.</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">DESCRIPCIÓN:</span>
+            <span class="detail-value" id="det-descripcion">Producción de ensayos visuales, narrativa fotográfica contemporánea y dirección de iluminación profesional en estudio.</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">COSTO DEL TALLER:</span>
+            <span class="detail-value" id="det-costo">S/ 380.00 (4 semanas)</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">SEDES DISPONIBLES:</span>
+            <span class="detail-value" id="det-sedes">Sede Miraflores, Sede Barranco</span>
+          </div>
+        </div>
+
+        <div class="mini-calendar-box">
+          <div class="calendar-header">
+            <span id="cal-month">Diciembre 2026</span>
+            <span class="calendar-legend"><span class="legend-dot" aria-hidden="true"></span> Días de clase</span>
+          </div>
+          <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Calendario de sesiones del taller"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>Datos Fundamentales</h3>
+        <p><strong>Centro Cultural Metropolitano de Lima</strong></p>
+        <p>RUC: 20548963214</p>
+        <p>Sede Central: Av. Arequipa 1245, Cercado de Lima</p>
+        <p>Sedes descentralizadas: Miraflores, Barranco y San Isidro</p>
+        <p>Teléfono: (01) 452-8890 | informes@ccmlima.pe</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Políticas y Normativa</h3>
+        <ul>
+          <li><a href="#politica-privacidad">Política de Privacidad y Protección de Datos</a></li>
+          <li><a href="#politica-inscripcion">Política de Inscripciones, Reembolsos y Becas</a></li>
+          <li><a href="#accesibilidad">Declaración de Accesibilidad Web (WCAG 2.1)</a></li>
+          <li><a href="#libro-reclamaciones">Libro de Reclamaciones Virtual</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Reglamento de Copyright</h3>
+        <ul>
+          <li><a href="#reglamento-copyright">Reglamento de Propiedad Intelectual y Copyright</a></li>
+          <li><a href="#derechos-autor">Uso de Obras Artísticas y Exhibiciones</a></li>
+          <li><a href="#licencias">Licencias de Material Académico de Talleres</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Redes Sociales</h3>
+        <ul>
+          <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook Oficial</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram (@ccmlima)</a></li>
+          <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube Cultural</a></li>
+          <li><a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok (@ccmlima)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Centro Cultural Metropolitano de Lima. Todos los derechos reservados.</span>
+      <span>Prohibida la reproducción total o parcial sin autorización expresa según el Reglamento de Copyright.</span>
+    </div>
+  </footer>
+
+  <script>
+    const talleres = [
+      {
+        id: 1,
+        nombre: "Fotografía 3",
+        nivel: "Avanzado",
+        claseNivel: "level-avanzado",
+        requisitos: "Haber aprobado Fotografía 2 o presentar portafolio básico. Cámara con control manual.",
+        descripcion: "Producción de ensayos visuales, narrativa fotográfica contemporánea y dirección de iluminación profesional en estudio.",
+        costo: "S/ 380.00 (4 semanas)",
+        sedes: "Sede Miraflores, Sede Barranco",
+        diasMarcados: [5, 12, 19, 26]
+      },
+      {
+        id: 2,
+        nombre: "Danza Caribeña 2",
+        nivel: "Intermedio",
+        claseNivel: "level-intermedio",
+        requisitos: "Conocimiento de pasos base de salsa, bachata y son cubano (Danza Caribeña 1 aprobado).",
+        descripcion: "Perfeccionamiento de disociación corporal, musicalidad afroantillana, giros compuestos y trabajo en pareja.",
+        costo: "S/ 260.00 (4 semanas)",
+        sedes: "Sede Cercado de Lima, Sede San Isidro",
+        diasMarcados: [3, 10, 17, 24]
+      },
+      {
+        id: 3,
+        nombre: "Danza Caribeña 1",
+        nivel: "Inicial",
+        claseNivel: "level-inicial",
+        requisitos: "Ninguno. Dirigido a público general desde los 16 años con ropa cómoda.",
+        descripcion: "Introducción rítmica a los géneros del Caribe: coordinación motora, conteo musical y pasos fundamentales.",
+        costo: "S/ 220.00 (4 semanas)",
+        sedes: "Sede Cercado de Lima, Sede Miraflores",
+        diasMarcados: [2, 9, 16, 23]
+      },
+      {
+        id: 4,
+        nombre: "Fotografía 1",
+        nivel: "Inicial",
+        claseNivel: "level-inicial",
+        requisitos: "Ninguno. Puede usarse cámara réflex, mirrorless o teléfono móvil con modo pro.",
+        descripcion: "Fundamentos de exposición (ISO, diafragma, velocidad), reglas de composición visual y lectura de luz natural.",
+        costo: "S/ 250.00 (4 semanas)",
+        sedes: "Sede Barranco, Sede San Isidro",
+        diasMarcados: [4, 11, 18]
+      },
+      {
+        id: 5,
+        nombre: "Danza Creativa",
+        nivel: "Avanzado",
+        claseNivel: "level-avanzado",
+        requisitos: "Experiencia previa mínima de 2 años en danza contemporánea, teatro físico o expresión corporal.",
+        descripcion: "Laboratorio de improvisación escénica, composición coreográfica experimental y exploración espacial.",
+        costo: "S/ 340.00 (4 semanas)",
+        sedes: "Sede Barranco",
+        diasMarcados: [6, 13, 20, 27]
+      },
+      {
+        id: 6,
+        nombre: "Pintura de Acuarela 3",
+        nivel: "Avanzado",
+        claseNivel: "level-avanzado",
+        requisitos: "Dominio de técnicas húmedo sobre húmedo y veladuras. Traer pinceles de pelo natural y papel algodón 300g.",
+        descripcion: "Exploración de atmósfera urbana limeña, retrato expresivo y técnicas mixtas experimentales sobre gran formato.",
+        costo: "S/ 360.00 (4 semanas)",
+        sedes: "Sede Miraflores, Sede San Isidro",
+        diasMarcados: [7, 14, 21, 28]
+      }
+    ];
+
+    const listContainer = document.getElementById("workshop-list");
+    const calendarGrid = document.getElementById("calendar-grid");
+
+    function renderWorkshops(selectedId) {
+      listContainer.innerHTML = "";
+      talleres.forEach((taller) => {
+        const isSelected = taller.id === selectedId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "workshop-card";
+        btn.setAttribute("aria-pressed", isSelected);
+
+        btn.innerHTML = `
+          <div class="level-square ${taller.claseNivel}">${taller.nivel}</div>
+          <div class="workshop-rect">
+            <span class="workshop-title">${taller.nombre}</span>
+            <span class="workshop-indicator" aria-hidden="true">${isSelected ? "Seleccionado ●" : "Ver detalle →"}</span>
+          </div>
+        `;
+
+        btn.addEventListener("click", () => selectWorkshop(taller.id));
+        listContainer.appendChild(btn);
+      });
+    }
+
+    function renderCalendar(diasMarcados) {
+      const diasSemana = ["L", "M", "X", "J", "V", "S", "D"];
+      calendarGrid.innerHTML = "";
+
+      diasSemana.forEach(dia => {
+        const headerCell = document.createElement("div");
+        headerCell.className = "cal-day-name";
+        headerCell.textContent = dia;
+        calendarGrid.appendChild(headerCell);
+      });
+
+      const emptyCell = document.createElement("div");
+      emptyCell.className = "cal-day empty";
+      calendarGrid.appendChild(emptyCell);
+
+      for (let d = 1; d <= 31; d++) {
+        const dayCell = document.createElement("div");
+        const isMarked = diasMarcados.includes(d);
+        dayCell.className = isMarked ? "cal-day marked" : "cal-day";
+        dayCell.textContent = d;
+        if (isMarked) {
+          dayCell.setAttribute("aria-label", `Día ${d} de diciembre, sesión de taller`);
+        }
+        calendarGrid.appendChild(dayCell);
+      }
+    }
+
+    function selectWorkshop(id) {
+      const taller = talleres.find(t => t.id === id);
+      if (!taller) return;
+
+      document.getElementById("det-nombre").textContent = `"${taller.nombre}"`;
+      document.getElementById("det-nivel").textContent = taller.nivel;
+      document.getElementById("det-requisitos").textContent = taller.requisitos;
+      document.getElementById("det-descripcion").textContent = taller.descripcion;
+      document.getElementById("det-costo").textContent = taller.costo;
+      document.getElementById("det-sedes").textContent = taller.sedes;
+
+      renderWorkshops(id);
+      renderCalendar(taller.diasMarcados);
+    }
+
+    selectWorkshop(1);
+  </script>
+</body>
+</html>
